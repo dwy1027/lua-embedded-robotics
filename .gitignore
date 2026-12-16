@@ -1,0 +1,6 @@
+# Original university files are intentionally local-only.
+/course-materials/
+*.swp
+*.log
+.DS_Store
+Thumbs.db

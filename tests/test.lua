@@ -1,0 +1,60 @@
+local P = require('src.protocol')
+local C = require('src.controller')
+local F = require('src.path_follower')
+local N = require('src.navigator')
+local passed = 0
+local function test(name, fn) fn(); passed=passed+1; print('PASS '..name) end
+local function eq(a,b) assert(a==b, tostring(a)..' ~= '..tostring(b)) end
+local function near(a,b) assert(math.abs(a-b)<1e-7, tostring(a)..' ~= '..tostring(b)) end
+local function clear() return 100 end
+local route = {P.go(-45,30),P.go(-20,20),P.go(40,30)}
+test('protocol parse and validation', function()
+    local g=P.parse_go('1 -45 30'); eq(g.angle,-45); eq(P.encode_go(g),'1 -45 30')
+    assert(not pcall(P.parse_go,'1 10 -2')); eq(P.parse_blocked('D BLOCKED, 20cm to go'),20)
+end)
+test('GO completes and zero-distance turn', function()
+    local c=C.new(); c:start(P.go(90,10)); eq(c:tick(1,100),'D GO OK'); eq(c.angle,90)
+    c:start(P.go(90,0)); eq(c:tick(1,0),'D GO OK'); eq(c.angle,180)
+end)
+test('temporary obstacle clears', function()
+    local c=C.new(); c:start(P.go(0,20)); c:tick(1,100); c:tick(1,5); eq(c.state,'BLOCKED'); eq(c:tick(1,100),'D GO OK')
+end)
+test('obstacle timeout reports remaining distance', function()
+    local c=C.new(); c:start(P.go(0,30)); c:tick(1,100)
+    for i=1,6 do eq(c:tick(1,5),nil) end
+    eq(c:tick(1,5),'D BLOCKED, 20cm to go'); eq(c.state,'IDLE')
+end)
+test('HALT stops motion and scan', function()
+    local c=C.new(); c:start(P.go(0,30)); c:tick(1,100); c:halt(); eq(c:tick(1,100),nil)
+    c:lidar(clear); c:halt(); eq(c.scan_index,0); eq(c.state,'IDLE')
+end)
+test('LIDAR scan RESUME and return to zero', function()
+    local c=C.new(); eq(c:lidar(clear).angle,15)
+    for i=2,#c.scan_angles do eq(c:resume(clear).angle,c.scan_angles[i]) end
+    local result=c:resume(clear); eq(result.angle,0); eq(result.done,true)
+end)
+test('path follower success and partial movement', function()
+    eq(F.follow(C.new(),route,clear).status,'OK')
+    local r=F.follow(C.new(),route,function(i,m) if i==3 and m>=10 then return 5 end return 100 end)
+    eq(r.message,'KO 3 10'); eq(r.remaining,20)
+end)
+test('reverse path restores planar pose and heading', function()
+    local x,y,a=0,0,0
+    local function apply(g) a=a+g.angle; x=x+math.cos(math.rad(a))*g.distance; y=y+math.sin(math.rad(a))*g.distance end
+    apply(route[1]); apply(route[2]); apply(P.go(40,10))
+    local rev=N.reverse_path(route,3,10); eq(P.encode_go(rev[1]),'1 90 0'); eq(P.encode_go(rev[3]),'1 -40 20')
+    for _,g in ipairs(rev) do apply(g) end
+    near(x,0); near(y,0); near(a%360,0)
+end)
+test('alternate route after successful reversal', function()
+    local result=N.navigate(C.new(),route,{P.go(0,10)},function(phase,i,m) if phase=='main' and i==3 and m>=10 then return 5 end return 100 end)
+    eq(result.status,'OK'); eq(#result.events,3); eq(result.events[2].phase,'reverse')
+end)
+test('failed recovery does not attempt alternate route', function()
+    local result=N.navigate(C.new(),route,{P.go(0,10)},function(phase,i,m) if phase=='reverse' or (phase=='main' and i==3 and m>=10) then return 5 end return 100 end)
+    eq(result.status,'RECOVERY_FAILED'); eq(#result.events,2)
+end)
+test('main success avoids alternate route', function()
+    local result=N.navigate(C.new(),route,{},clear); eq(result.status,'OK'); eq(#result.events,1)
+end)
+print(('%d tests passed'):format(passed))
