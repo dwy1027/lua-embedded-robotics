@@ -74,3 +74,34 @@ Original teaching materials and supplementary implementations are distinguished 
 
 Materials without an explicit redistribution license remain subject to their respective copyright terms. No blanket license is applied to third-party materials.
 
+
+## Completed Simulation Labs
+
+Reconstructed implementations based on the original UAB Embedded Systems course materials, with AI-assisted development.
+
+| Lab | Features |
+|-----|----------|
+| Q02 | Motor control, FSM, obstacle detection |
+| Q03 | LiDAR scanning and motion recovery |
+| Q04 | Path following |
+| Q05 | Hierarchical robot control |
+| Q06 | Advanced navigation and alternative paths |
+
+### Technologies
+
+- Lua
+- CoppeliaSim
+- Finite State Machines (FSM)
+- LiDAR and sensor data processing
+- Modular software architecture
+- Hierarchical navigation
+
+### Validation
+
+- Q03 robot movement verified in CoppeliaSim.
+- Q06 navigation communication and completion feedback verified.
+- Full simulation validation remains ongoing.
+
+Original course materials and author attributions are preserved.
+The completed labs are reconstructed implementations, not original historical submissions.
+
