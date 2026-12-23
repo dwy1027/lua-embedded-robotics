@@ -1,6 +1,16 @@
-# Original university files are intentionally local-only.
-/course-materials/
+# Editor and OS files
 *.swp
+*~
+*.bak
 *.log
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
+
+# Lua bytecode
+*.luac
+luac.out
+
+# CoppeliaSim / ZeroBrane local leftovers
+*.ttt.bak
