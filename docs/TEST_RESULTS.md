@@ -1,6 +1,11 @@
 # Local verification
 
-Executed using the installed Lua 5.4 shared library, loading the Lua scripts through its C API because the `lua` command-line executable was not installed in the packaging environment.
+Executed with the Lua 5.4 command-line interpreter:
+
+```text
+lua5.4 tests/test.lua
+lua5.4 examples/demo.lua
+```
 
 ```text
 PASS protocol parse and validation
@@ -21,4 +26,4 @@ alternative: OK
 Navigation: OK
 ```
 
-Scope: deterministic standalone logic, not CoppeliaSim or hardware. No claim is made about original coursework completion or real-world performance. GitHub Actions provides automated verification of the standalone implementation.
+Scope: deterministic standalone logic, not CoppeliaSim or hardware. No claim is made about original coursework completion or real-world performance. GitHub Actions is configured to run the same standalone tests and demo.

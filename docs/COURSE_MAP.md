@@ -1,18 +1,20 @@
-# Course map and original materials
+# Course map
 
-The course consists of six laboratory sessions covering robot simulation, embedded control, sensor processing and layered navigation.
+The UAB Embedded Systems course consists of six laboratory sessions covering robot simulation, embedded control, sensor processing, and layered navigation.
 
-| Session | Original folder | Scope documented in the guide | Archive status |
+| Session | Folder in this repository | Scope | Status |
 | --- | --- | --- | --- |
-| 1 | `S1_Material_adicional` | bubbleRob model, proximity sensing, vision, UABotet drivers | Supplied scripts and scene |
-| 2 | `Q02` | GO, HALT, obstacle stop and timeout; Lua state machines | Two starter scenes and code directories; unfinished functions |
-| 3 | `Q03` | Three-angle scan and full LIDAR/RESUME/HALT | Starter scene and Lua files; incomplete states |
-| 4 | `Q04` | Bluetooth/COM link, manual commands, basic and continuous following | Three variants; incomplete path-follower sections |
-| 5 | `Q05` | L1 reports OK/KO, elementary L2 navigator | Q05_P2 only; Q05_P1 separate submission not supplied |
-| 6 | `Q06` | ASM reverse path; optional alternative route | Q06_P3 only; navigator explicitly contains unfinished sections; Q06_P4 not supplied |
+| 1 | not included | bubbleRob model, proximity sensing, vision, UABotet drivers | Original session files are not stored here |
+| 2 | `completed-labs/Q02/` | GO, HALT, obstacle stop and timeout; Lua state machines | Reconstructed lab scripts and scenes |
+| 3 | `completed-labs/Q03/` | Three-angle scan and LIDAR / RESUME / HALT | Reconstructed lab scripts and scene |
+| 4 | `completed-labs/Q04/` | Manual commands, basic following, and continuous following | Three reconstructed variants |
+| 5 | `completed-labs/Q05/` | L1 reports OK/KO, elementary L2 navigator | Reconstructed `Q05_P2` scripts and scene |
+| 6 | `completed-labs/Q06/` | Reverse path and optional alternative route | Reconstructed `Q06_P3` scripts; part IV unfinished |
 
-## Reproduction with the original course environment
+## Running the CoppeliaSim labs
 
-The course archive includes the original CoppeliaSim `.ttt` scenes and the adjacent Lua module directories. Keep each scene and its module folder together. Open the corresponding scene using a compatible version of CoppeliaSim. For Q02, the guide also describes testing in ZeroBrane. Q04 onward may require real hardware and course-specific serial configuration. Do not execute real-hardware scripts unless the robot is in a safe test environment and the code has been completed and reviewed.
+Keep each scene and its module folder together. Open the corresponding `.ttt` scene with a compatible version of CoppeliaSim. Q04 onward in the original course may also involve real hardware and serial configuration. Do not execute real-hardware scripts unless the robot is in a safe test environment and the code has been reviewed.
 
-The original course archives are not proof of completed assignments: multiple files contain explicit placeholders. The new portable implementation in `src/` is separate and is not a drop-in replacement for the course scripts. No recordings or completed optional variants were provided.
+The portable implementation in `src/` is separate and is not a drop-in replacement for the CoppeliaSim lab scripts. Automated tests cover only that standalone implementation.
+
+Original instructor PDFs, starter templates, and the session 1 archive are not included in the current tree.
