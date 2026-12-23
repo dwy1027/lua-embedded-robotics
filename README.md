@@ -1,11 +1,14 @@
 # Lua Embedded Robotics
 
-Layered Lua control for the UABotet mobile robot from the UAB Embedded Systems (*Sistemes Encastats*) course. The repository contains:
+This is a university classroom project for the UAB Embedded Systems (*Sistemes Encastats*) course. It contains layered Lua control for the UABotet mobile robot, reconstructed lab work, and the course's provided materials.
+
+The repository contains:
 
 1. A portable standalone demonstration of L0 motion control, L1 path following, and L2 navigation with recovery.
 2. Reconstructed CoppeliaSim lab scripts for sessions Q02–Q06.
+3. Course-provided starter files, CoppeliaSim scenes, and instructor PDFs under `course-materials/`.
 
-This is a reconstructed implementation inspired by the course materials, not a recovered historical student submission.
+The standalone demonstration and reconstructed lab scripts are classroom work inspired by the course. They are not a recovered historical student submission. The files in `course-materials/`, including the instructor PDFs, are the course's provided material and are credited to the UAB Embedded Systems teaching team and the instructors named in those files.
 
 ## What it does
 
@@ -61,7 +64,9 @@ Open the `.ttt` scene in the corresponding `completed-labs/` folder with a compa
 | Q05 | `completed-labs/Q05/` | L1 status reports and elementary L2 navigation |
 | Q06 | `completed-labs/Q06/` | Reverse path and alternative route |
 
-Q05 and Q06 currently ship the same L2 scene file. Q01 modelling material is not included. Q06 part IV remains unfinished: leftover course comments in `completed-labs/Q06/Q06_P3/UABotet_L2/L2_Navigator.lua` still ask for extra handling of variable `I` and related navigator fields.
+Q05 and Q06 currently ship the same L2 scene file. The Q02–Q06 starter scenes under `course-materials/` are exact copies of the matching `completed-labs/` scenes, so those duplicate scene files are not stored twice. To open a course starter folder, copy the matching scene from `completed-labs/` into that folder. The session 1 scene `course-materials/S1_Material_adicional/S1_MRLab_UABotet_drivers.ttt` is unique and is kept with the course materials.
+
+Q06 part IV remains unfinished: leftover course comments in `completed-labs/Q06/Q06_P3/UABotet_L2/L2_Navigator.lua` still ask for extra handling of variable `I` and related navigator fields.
 
 These lab scripts have not been fully re-validated in CoppeliaSim or on hardware in this repository. Automated tests cover only the standalone `src/` implementation.
 
@@ -74,9 +79,8 @@ tests/test.lua       # 11 automated behavioural tests
 .github/workflows/   # Lua 5.4 CI configuration
 docs/                # course map, test evidence, attribution
 completed-labs/      # reconstructed CoppeliaSim lab scripts and scenes
+course-materials/    # course-provided starter files, PDFs, and session 1 scene
 ```
-
-Original instructor PDFs and starter archives are not stored in this repository. If a local `course-materials/` directory is present, `.gitignore` keeps it untracked.
 
 ## Status
 
@@ -90,6 +94,6 @@ See [course map](docs/COURSE_MAP.md), [test evidence](docs/TEST_RESULTS.md), and
 
 ## Attribution
 
-Original course materials were developed by the UAB Embedded Systems teaching team. Many supplied Lua files credit Lluís Ribas-Xirgo and identify the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+This is a university course project. Original course materials, including the instructor PDFs and starter files in `course-materials/`, were developed by the UAB Embedded Systems teaching team. Many supplied Lua files credit Lluís Ribas-Xirgo and identify the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
 
-No ownership of instructor-provided materials is claimed. Materials without an explicit redistribution license remain subject to their respective copyright terms. No blanket repository license is applied, because the lab scripts include third-party course material.
+No ownership of instructor-provided materials is claimed. Materials without an explicit redistribution license remain subject to their respective copyright terms. No blanket repository license is applied, because the lab scripts and course materials include third-party course material.

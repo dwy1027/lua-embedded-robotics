@@ -1,6 +1,3 @@
-# Original university files stay local-only if a full course archive is present.
-/course-materials/
-
 # Editor and OS files
 *.swp
 *~
